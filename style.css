@@ -1,0 +1,75 @@
+/* style.css - Biar Tofu-Heal Clean & Mahal Look */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc; /* bg-slate-50 */
+    margin: 0;
+    color: #334155;
+}
+
+header {
+    padding: 20px 40px;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.logo span { color: #10b981; } /* Warna Hijau */
+
+.container {
+    display: flex;
+    gap: 24px;
+    padding: 20px 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    flex: 1;
+    min-width: 350px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.upload-area {
+    border: 2px dashed #e2e8f0;
+    background: #f1f5f9;
+    border-radius: 15px;
+    text-align: center;
+    padding: 40px;
+    margin-bottom: 20px;
+}
+
+.input-group label { display: block; margin-top: 15px; font-weight: 600; }
+.input-group input { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    margin-top: 5px;
+}
+
+.swatch {
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.danger { background-color: #ef4444; }
+.success { background-color: #10b981; }
+
+.ph-gradient {
+    height: 10px;
+    background: linear-gradient(to right, yellow, orange, red, purple);
+    border-radius: 5px;
+    margin-top: 10px;
+}
