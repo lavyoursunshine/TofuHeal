@@ -1,282 +1,157 @@
 <!DOCTYPE html>
-
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-primary-fixed-variant": "#004f4f",
-                        "on-tertiary-container": "#fff9f7",
-                        "inverse-surface": "#2e3132",
-                        "tertiary": "#8b4823",
-                        "tertiary-fixed-dim": "#ffb692",
-                        "surface-container": "#edeeef",
-                        "tertiary-container": "#a96039",
-                        "secondary": "#4e6262",
-                        "on-surface": "#191c1d",
-                        "inverse-primary": "#76d6d5",
-                        "surface-dim": "#d9dadb",
-                        "on-surface-variant": "#3e4949",
-                        "surface-container-high": "#e7e8e9",
-                        "on-secondary-fixed": "#0b1f1f",
-                        "primary": "#006565",
-                        "surface-container-highest": "#e1e3e4",
-                        "background": "#f8f9fa",
-                        "outline": "#6e7979",
-                        "on-tertiary-fixed": "#341100",
-                        "on-secondary": "#ffffff",
-                        "on-error-container": "#93000a",
-                        "on-tertiary": "#ffffff",
-                        "on-primary": "#ffffff",
-                        "on-background": "#191c1d",
-                        "surface-variant": "#e1e3e4",
-                        "surface-tint": "#006a6a",
-                        "on-primary-container": "#e3fffe",
-                        "error": "#ba1a1a",
-                        "surface": "#f8f9fa",
-                        "secondary-fixed": "#d1e7e6",
-                        "inverse-on-surface": "#f0f1f2",
-                        "on-secondary-fixed-variant": "#374a4a",
-                        "error-container": "#ffdad6",
-                        "primary-fixed-dim": "#76d6d5",
-                        "on-error": "#ffffff",
-                        "on-primary-fixed": "#002020",
-                        "primary-fixed": "#93f2f2",
-                        "on-secondary-container": "#546868",
-                        "surface-bright": "#f8f9fa",
-                        "surface-container-lowest": "#ffffff",
-                        "primary-container": "#008080",
-                        "secondary-fixed-dim": "#b5cbca",
-                        "tertiary-fixed": "#ffdbcb",
-                        "outline-variant": "#bdc9c8",
-                        "secondary-container": "#d1e7e6",
-                        "surface-container-low": "#f3f4f5",
-                        "on-tertiary-fixed-variant": "#733512"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "fontFamily": {
-                        "headline": ["Manrope"],
-                        "body": ["Manrope"],
-                        "label": ["Manrope"]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        body { font-family: 'Manrope', sans-serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .ph-gradient {
-            background: linear-gradient(to right, #e74c3c, #f1c40f, #2ecc71, #3498db, #9b59b6);
-        }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-        }
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TofuHeal - Wound Diagnostics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .glass-card { background: white; border-radius: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #F1F5F9; }
+        .spectral-bar { background: #A1490A; border-radius: 12px; height: 48px; position: relative; overflow: hidden; }
+        .spectral-bar::after { content: "ACTIVE CURCUMIN INTERACTION"; position: absolute; right: 12px; bottom: 8px; font-size: 8px; color: rgba(255,255,255,0.7); font-weight: bold; }
+        .blue-gradient { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
     </style>
 </head>
-<body class="bg-surface text-on-surface min-h-screen">
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
-<div class="flex justify-between items-center h-16 px-6 lg:px-12 max-w-[1440px] mx-auto">
-<div class="text-xl font-bold tracking-tighter text-[#006565] dark:text-[#008080]">Tofu-Heal</div>
-<div class="hidden md:flex items-center gap-8">
-<a class="text-[#006565] dark:text-[#008080] border-b-2 border-[#008080] pb-1 font-medium text-sm tracking-tight transition-colors" href="#">Dashboard</a>
-<a class="text-slate-500 dark:text-slate-400 font-medium text-sm tracking-tight hover:text-[#008080] transition-colors" href="#">Patients</a>
-<a class="text-slate-500 dark:text-slate-400 font-medium text-sm tracking-tight hover:text-[#008080] transition-colors" href="#">Schedules</a>
-<a class="text-slate-500 dark:text-slate-400 font-medium text-sm tracking-tight hover:text-[#008080] transition-colors" href="#">Reports</a>
-</div>
-<div class="flex items-center gap-4">
-<button class="p-2 text-slate-500 hover:text-primary transition-colors active:scale-95">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<button class="p-2 text-slate-500 hover:text-primary transition-colors active:scale-95">
-<span class="material-symbols-outlined">help</span>
-</button>
-<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
-<img alt="Clinician Profile" data-alt="close-up portrait of a professional male doctor in a white clinical coat smiling confidently in a modern medical office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdtYhCx0NgJTigsfo3a10f-72Ab1AH1twqcUOJfGVXZX70oMoFEYvThhjz1FA4VH_cyJvY7QMIruxwJ2YT85ljqdfVKoT0KkNo1W4Md3TMvhbEgryv6bmWo6rM5RgTqHkR2z3-LULIzmeDhAEuCtzIXRAOXkwVCcC2Dprw5iMyDHrwjBlNh_4dzhPV20HdX53VcyM2QCn-3vy-Ve_39nMFBLolBsh7tQDKTiYx1B7TqC5Fgho2RVY1Te7X0rW23r1SPwsl31Y3xTw"/>
-</div>
-</div>
-</div>
-</nav>
-<main class="pt-24 pb-12 px-6 lg:px-12 max-w-[1440px] mx-auto">
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-<!-- Left Panel: AMBIL FOTO & INFO PASIEN -->
-<section class="flex flex-col gap-6">
-<div class="flex flex-col gap-1">
-<h2 class="text-display-sm font-extrabold tracking-tight text-primary">AMBIL FOTO &amp; INFO PASIEN</h2>
-<p class="text-on-surface-variant text-label-md">Capture or upload patient wound data for analysis.</p>
-</div>
-<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-8">
-<!-- Upload Area -->
-<div class="relative group cursor-pointer">
-<div class="border-2 border-dashed border-outline-variant rounded-xl aspect-[16/10] flex flex-col items-center justify-center gap-4 hover:border-primary transition-colors bg-surface-container-low/30">
-<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-4xl">camera</span>
-</div>
-<div class="text-center">
-<p class="font-bold text-on-surface">UNGGAH / AMBIL FOTO</p>
-<p class="text-sm text-on-surface-variant">JPG, PNG up to 10MB</p>
-</div>
-</div>
-</div>
-<!-- Form Fields -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="flex flex-col gap-1.5">
-<label class="text-label-md font-semibold text-on-surface-variant uppercase tracking-wider">ID Pasien</label>
-<div class="bg-surface-container-low px-4 py-3 rounded-lg border-b-2 border-transparent focus-within:border-primary transition-all">
-<span class="text-on-surface font-bold">TH-2501</span>
-</div>
-</div>
-<div class="flex flex-col gap-1.5">
-<label class="text-label-md font-semibold text-on-surface-variant uppercase tracking-wider">Tanggal Pemeriksaan</label>
-<div class="bg-surface-container-low px-4 py-3 rounded-lg border-b-2 border-transparent focus-within:border-primary transition-all">
-<span class="text-on-surface font-medium">20 Nov 2026</span>
-</div>
-</div>
-<div class="flex flex-col gap-1.5 md:col-span-2">
-<label class="text-label-md font-semibold text-on-surface-variant uppercase tracking-wider">Upload Color Category</label>
-<div class="flex gap-3">
-<button class="flex-1 px-4 py-3 rounded-lg bg-primary text-on-primary font-bold shadow-md active:scale-95 transition-all">
-                                    Cokelat
-                                </button>
-<button class="flex-1 px-4 py-3 rounded-lg bg-surface-container-low text-on-surface-variant font-medium hover:bg-secondary-container transition-all">
-                                    Merah
-                                </button>
-<button class="flex-1 px-4 py-3 rounded-lg bg-surface-container-low text-on-surface-variant font-medium hover:bg-secondary-container transition-all">
-                                    Kuning
-                                </button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Right Panel: ANALISIS pH & STATUS LUKA -->
-<section class="flex flex-col gap-6">
-<div class="flex flex-col gap-1">
-<h2 class="text-display-sm font-extrabold tracking-tight text-primary">ANALISIS pH &amp; STATUS LUKA</h2>
-<p class="text-on-surface-variant text-label-md">Real-time biochemical assessment results.</p>
-</div>
-<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col gap-8">
-<!-- RGB & pH Section -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-4">
-<h3 class="text-label-md font-bold text-on-surface-variant tracking-widest">RGB EXTRACTION</h3>
-<div class="flex items-center gap-6">
-<div class="w-16 h-16 rounded-lg bg-[#D28C3C] shadow-inner border border-white/20"></div>
-<div class="grid grid-cols-3 gap-2">
-<div class="text-center">
-<div class="text-label-sm text-on-surface-variant">R</div>
-<div class="font-bold text-primary">210</div>
-</div>
-<div class="text-center">
-<div class="text-label-sm text-on-surface-variant">G</div>
-<div class="font-bold text-primary">140</div>
-</div>
-<div class="text-center">
-<div class="text-label-sm text-on-surface-variant">B</div>
-<div class="font-bold text-primary">60</div>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-primary/5 rounded-xl p-6 flex flex-col items-center justify-center border border-primary/10">
-<div class="text-label-md font-bold text-primary tracking-widest">DETECTED pH</div>
-<div class="text-6xl font-black text-primary tracking-tighter">8.1</div>
-</div>
-</div>
-<!-- pH Slider -->
-<div class="flex flex-col gap-4">
-<div class="flex justify-between items-end">
-<span class="text-label-sm font-bold text-on-surface-variant">4.5</span>
-<span class="text-label-lg font-bold text-primary">pH Scale Reference</span>
-<span class="text-label-sm font-bold text-on-surface-variant">9.0</span>
-</div>
-<div class="h-6 w-full rounded-full ph-gradient relative shadow-inner">
-<!-- Indicator -->
-<div class="absolute top-1/2 left-[80%] -translate-y-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full shadow-lg border-4 border-primary flex items-center justify-center">
-<div class="w-2 h-2 bg-primary rounded-full"></div>
-</div>
-</div>
-</div>
-<!-- Comparison Cards -->
-<div class="grid grid-cols-2 gap-4">
-<div class="p-4 rounded-xl border border-outline-variant/30 flex flex-col gap-2 items-center">
-<div class="w-full h-12 rounded-lg bg-[#D28C3C]"></div>
-<span class="text-label-sm font-bold text-on-surface-variant">Actual Sensor</span>
-</div>
-<div class="p-4 rounded-xl border border-outline-variant/30 flex flex-col gap-2 items-center">
-<div class="w-full h-12 rounded-lg bg-[#c07a2d]"></div>
-<span class="text-label-sm font-bold text-on-surface-variant">pH 8.1 Ref</span>
-</div>
-</div>
-<!-- Infection Status -->
-<div class="bg-error-container/20 rounded-xl p-6 border border-error/20 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-error">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
-</div>
-<div>
-<h4 class="font-bold text-on-error-container">INFECTION STATUS</h4>
-<p class="text-sm text-on-error-container opacity-80">High alkaline levels detected.</p>
-</div>
-</div>
-<div class="px-6 py-2 bg-error text-white font-black rounded-full tracking-wider animate-pulse">
-                            ACTIVE INFECTION
+<body class="pb-10">
+
+    <header class="p-6 flex items-center gap-2">
+        <div class="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+            <span class="text-white text-xs">🔬</span>
+        </div>
+        <h1 class="font-bold text-xl text-slate-800">Tofu<span class="text-blue-500">Heal</span></h1>
+    </header>
+
+    <main class="px-6 space-y-6">
+        
+        <section>
+            <h2 class="text-3xl font-bold text-slate-900">Wound Diagnostics</h2>
+            <p class="text-slate-500 text-sm mt-1">High-precision RGB sensor analysis.</p>
+        </section>
+
+        <section class="glass-card p-8 flex flex-col items-center text-center space-y-4">
+            <div class="flex gap-4">
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500 text-2xl">📸</div>
+                <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-500 text-2xl">📄</div>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-slate-800">Capture Tofu-Heal Scan</h3>
+                <p class="text-slate-400 text-xs px-6 mt-1">Position the bandage within the frame for automated analysis</p>
+            </div>
+        </section>
+
+        <section class="glass-card p-6 space-y-4">
+            <div class="flex justify-between items-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center text-white">⚗️</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 leading-none">Spectral Analysis</h3>
+                    </div>
+                </div>
+                <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full border border-blue-100 uppercase">Lab ID: 4992-TX</span>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Detected Spectrum</label>
+                <div class="spectral-bar"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div class="text-center">
+                    <label class="text-[9px] font-bold text-slate-400 uppercase">Channel R</label>
+                    <div class="mt-1 p-3 bg-slate-50 border border-slate-100 rounded-xl font-bold text-slate-700">178</div>
+                </div>
+                <div class="text-center">
+                    <label class="text-[9px] font-bold text-slate-400 uppercase">Channel G</label>
+                    <div class="mt-1 p-3 bg-slate-50 border border-slate-100 rounded-xl font-bold text-slate-700">70</div>
+                </div>
+                <div class="text-center">
+                    <label class="text-[9px] font-bold text-slate-400 uppercase">Channel B</label>
+                    <div class="mt-1 p-3 bg-slate-50 border border-slate-100 rounded-xl font-bold text-slate-700">0</div>
+                </div>
+            </div>
+
+            <div class="bg-red-50 border border-red-100 rounded-2xl p-4 space-y-2">
+                <div class="flex items-center gap-2 text-red-600 font-bold text-xs">
+                    <span>⚠️</span> CRITICAL: INFECTION ACTIVE
+                </div>
+                <p class="text-[11px] text-red-500 leading-relaxed">
+                    Alkaline pH shift detected (pH > 8.5). Color response indicates metabolic byproduct accumulation consistent with infection in thermal tissue trauma.
+                </p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-2 gap-4">
+            <div class="glass-card p-6 flex flex-col items-center space-y-3">
+                <div class="w-14 h-14 bg-amber-400 rounded-full shadow-lg shadow-amber-200"></div>
+                <div class="text-center">
+                    <p class="font-bold text-xs text-slate-800 uppercase">Stable pH</p>
+                    <span class="text-[10px] bg-emerald-100 text-emerald-600 px-3 py-0.5 rounded-full font-bold">Optimal</span>
+                </div>
+            </div>
+            <div class="glass-card p-6 flex flex-col items-center space-y-3">
+                <div class="w-14 h-14 bg-rose-500 rounded-full shadow-lg shadow-rose-200"></div>
+                <div class="text-center">
+                    <p class="font-bold text-xs text-slate-800 uppercase">Detected pH</p>
+                    <span class="text-[10px] bg-rose-100 text-rose-600 px-3 py-0.5 rounded-full font-bold">Reactive</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="blue-gradient rounded-[28px] p-6 text-white space-y-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-xl">📡</div>
+                <div>
+                    <h3 class="font-bold">Expert Telemetry</h3>
+                    <p class="text-xs text-blue-100">Secured link with your doctor</p>
+                </div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 flex justify-between items-center border border-white/10">
+                <div class="space-y-1">
+                    <p class="text-[9px] font-bold text-blue-200 uppercase">Clinical Access</p>
+                    <p class="font-bold text-sm">Data Synchronization Active</p>
+                </div>
+                <button class="bg-white text-blue-600 px-4 py-2 rounded-xl text-xs font-bold shadow-lg">Sync Lab</button>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-slate-800">Clinical History</h3>
+                <a href="#" class="text-blue-500 text-xs font-bold">View Reports ></a>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="glass-card p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center">
+                            <div class="w-4 h-4 bg-amber-400 rounded-full"></div>
                         </div>
-</div>
-</div>
-</section>
-</div>
-<!-- Bottom: Clinical Recommendation -->
-<footer class="mt-12 bg-surface-container-low rounded-xl p-8 border-l-8 border-primary shadow-sm">
-<div class="flex items-start gap-6">
-<div class="p-3 bg-primary rounded-xl text-on-primary">
-<span class="material-symbols-outlined text-3xl">clinical_notes</span>
-</div>
-<div class="flex flex-col gap-2">
-<h3 class="text-title-lg font-bold text-primary">Clinical Recommendation</h3>
-<p class="text-on-surface text-body-large leading-relaxed max-w-4xl">
-                        Based on the detected pH of <strong class="text-primary">8.1</strong> and the RGB color profile, the wound shows significant biochemical markers of an <strong class="text-error">Active Infection</strong>. We recommend immediate cleansing with a pH-balanced antimicrobial solution and the application of a protease-modulating dressing. Follow-up monitoring is advised within 24-48 hours to assess the efficacy of the intervention.
-                    </p>
-</div>
-</div>
-</footer>
-</main>
-<!-- BottomNavBar (Mobile Only) -->
-<nav class="fixed bottom-0 w-full rounded-t-2xl md:hidden bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50">
-<div class="flex justify-around items-center h-16 pb-safe">
-<button class="flex flex-col items-center justify-center text-[#006565] dark:text-[#008080] tap-highlight-transparent active:bg-slate-50">
-<span class="material-symbols-outlined">dashboard</span>
-<span class="font-manrope text-[10px] font-semibold">Home</span>
-</button>
-<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 tap-highlight-transparent active:bg-slate-50">
-<span class="material-symbols-outlined">group</span>
-<span class="font-manrope text-[10px] font-semibold">Patients</span>
-</button>
-<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 tap-highlight-transparent active:bg-slate-50">
-<span class="material-symbols-outlined">notifications</span>
-<span class="font-manrope text-[10px] font-semibold">Alerts</span>
-</button>
-<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 tap-highlight-transparent active:bg-slate-50">
-<span class="material-symbols-outlined">help</span>
-<span class="font-manrope text-[10px] font-semibold">Help</span>
-</button>
-</div>
-</nav>
-</body></html>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm">October 24, 2023</p>
+                            <p class="text-[10px] text-slate-400 font-medium">HEX: #FFD54F • 3.2nm Shift</p>
+                        </div>
+                    </div>
+                    <span class="text-[9px] bg-emerald-50 text-emerald-500 px-3 py-1 rounded-full font-bold uppercase">Stable</span>
+                </div>
+
+                <div class="glass-card p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center">
+                            <div class="w-4 h-4 bg-rose-400 rounded-full"></div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm">October 19, 2023</p>
+                            <p class="text-[10px] text-slate-400 font-medium">HEX: #F06292 • Critical Reactive</p>
+                        </div>
+                    </div>
+                    <span class="text-[9px] bg-rose-50 text-rose-500 px-3 py-1 rounded-full font-bold uppercase">Reactive</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
